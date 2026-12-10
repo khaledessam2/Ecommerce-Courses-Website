@@ -69,15 +69,10 @@
           {{ course?.stock ? 'In Stock' : 'Out of Stock' }}
         </span>
       </div>
-      <!-- Quantity -->
-      <div class="d-flex align-items-center mb-4">
-        <label class="me-3 fw-semibold">Quantity</label>
-        <input type="number" class="form-control w-25 qty-input" min="1" [(ngModel)]="quantity" />
-      </div>
       <!-- Buttons -->
       @if (course?.is_in_inventory) {
         <div class="d-flex gap-3">
-          <button class="btn btn-buy btn-lg" HoverDirective (click)="cartService.add(course!, quantity)" ><i class="fa-solid fa-cart-shopping me-2"></i>Add to Cart</button>
+          <button class="btn btn-buy btn-lg" HoverDirective (click)="cartService.add(course!)" ><i class="fa-solid fa-cart-shopping me-2"></i>Add to Cart</button>
           <button class="btn btn-details btn-lg" [routerLink]="['/Courses/checkout', course?.id]" >Buy Now</button>
         </div>
       } @else {

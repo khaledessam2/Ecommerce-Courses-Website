@@ -71,5 +71,5 @@
 .auth-buttons .btn-danger {
   background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
   border: none;
-  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.35);
+  /* box-shadow: 0 4px 12px rgba(230, 57, 70, 0.35); */
 }

@@ -6,17 +6,6 @@
   overflow: hidden;
 }
 
-.home-page-banner::before {
-  content: "";
-  position: absolute;
-  top: -80px;
-  right: -80px;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(230, 57, 70, 0.35), transparent 70%);
-}
-
 .home-page-banner-slogan {
   max-width: 700px;
   color: #fff;
@@ -74,13 +63,14 @@
   font-weight: 600;
   letter-spacing: 0.2px;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(230, 57, 70, 0.4);
-  transition: transform var(--transition), box-shadow var(--transition);
+  /* box-shadow: 0 6px 16px rgba(230, 57, 70, 0.4); */
+  /* transition: transform var(--transition), box-shadow var(--transition); */
+  transition: transform var(--transition)  ;
 }
 
 .search-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(230, 57, 70, 0.5);
+  /* box-shadow: 0 8px 20px rgba(230, 57, 70, 0.5); */
 }
 
 h1, p {

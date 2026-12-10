@@ -21,7 +21,6 @@ export class CourseDetails implements OnInit {
   private courses : CoursesInterface[] = [] ;
 
   courseId : number = 1 ;
-  quantity : number = 1 ;
 
   ngOnInit(): void {
     this.CourseServices.GetCoureses().subscribe({

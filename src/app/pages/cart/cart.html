@@ -17,10 +17,7 @@
                 <h5 class="mb-1">{{ item.course.name }}</h5>
                 <span class="text-muted">{{ item.course.price === 'Free' ? 'Free' : '$' + item.course.price }}</span>
               </div>
-              <input type="number" min="1" class="form-control cart-qty" [value]="item.quantity"
-                (change)="cartService.setQuantity(item.course.id, +$any($event.target).value)" />
-              <span class="fw-bold">{{ cartService.priceOf(item.course) * item.quantity | number:'1.2-2' }}$</span>
-              <button class="btn btn-details btn-sm" (click)="GoToCheckout(item.course.id)">Buy</button>
+              <button class="btn btn-success" (click)="GoToCheckout(item.course.id)">Buy</button>
               <button class="btn btn-danger btn-sm" aria-label="Remove from cart" (click)="cartService.remove(item.course.id)">
                 <i class="fa-solid fa-trash"></i>
               </button>

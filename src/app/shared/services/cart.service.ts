@@ -15,34 +15,25 @@ export class CartService {
   private CartSubject : BehaviorSubject<CartItem[]> = new BehaviorSubject<CartItem[]>(this.loadCart()) ;
 
   items$ : Observable<CartItem[]> = this.CartSubject.asObservable() ;
-  count$ : Observable<number> = this.items$.pipe(map((items) => items.reduce((sum , item) => sum + item.quantity , 0))) ;
-  total$ : Observable<number> = this.items$.pipe(map((items) => items.reduce((sum , item) => sum + this.priceOf(item.course) * item.quantity , 0))) ;
+  count$ : Observable<number> = this.items$.pipe(map((items) => items.length)) ;
+  total$ : Observable<number> = this.items$.pipe(map((items) => items.reduce((sum , item) => sum + this.priceOf(item.course) , 0))) ;
 
   priceOf(course : CoursesInterface) : number {
     return Number(course.price) || 0 ;
   }
 
-  add(course : CoursesInterface , quantity : number = 1) : void {
+  add(course : CoursesInterface) : void {
     if (!course.is_in_inventory) {
       this.toast.error(`${course.name} is out of stock`) ;
       return ;
     }
-    const qty = Math.max(1 , Math.floor(Number(quantity)) || 1) ;
     const items = this.CartSubject.value ;
-    const exists = items.some((item) => item.course.id === course.id) ;
-    this.update(exists
-      ? items.map((item) => item.course.id === course.id ? { ...item , quantity : item.quantity + qty } : item)
-      : [...items , { course , quantity : qty }]) ;
-    this.toast.success(`${course.name} added to cart`) ;
-  }
-
-  setQuantity(id : number , quantity : number) : void {
-    const qty = Math.floor(Number(quantity)) ;
-    if (!qty || qty < 1) {
-      this.remove(id) ;
+    if (items.some((item) => item.course.id === course.id)) {
+      this.toast.error(`${course.name} is already in your cart`) ;
       return ;
     }
-    this.update(this.CartSubject.value.map((item) => item.course.id === id ? { ...item , quantity : qty } : item)) ;
+    this.update([...items , { course }]) ;
+    this.toast.success(`${course.name} added to cart`) ;
   }
 
   remove(id : number) : void {
@@ -63,7 +54,9 @@ export class CartService {
   private loadCart() : CartItem[] {
     try {
       const stored = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) ?? "[]") ;
-      return Array.isArray(stored) ? stored.filter((item) => item?.course?.id != null && item.quantity > 0) : [] ;
+      return Array.isArray(stored)
+        ? stored.filter((item) => item?.course?.id != null).map((item) => ({ course : item.course }))
+        : [] ;
     } catch {
       return [] ;
     }

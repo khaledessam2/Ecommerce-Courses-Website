@@ -49,6 +49,10 @@ export class AuthServices {
       return throwError(() => ErrorMessage);
     }), tap((response) => {
       const expireDate = new Date().getTime() + Number(response.expiresIn) * 1000;
+      console.log(expireDate) ;
+      console.log(new Date());
+      console.log(new Date().getTime());
+      console.log(new Date(expireDate)) ;
       const user = new User(response.email, response.localId, response.idToken, new Date(expireDate));
       this.UserSubject.next(user);
       this.autoLogOut(Number(response.expiresIn) * 1000) ;
