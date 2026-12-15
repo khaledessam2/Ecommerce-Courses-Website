@@ -1,58 +1,54 @@
-<app-filter
-  [All]="AllCount"
-  [Free]="FreeCount"
-  [premium]="PremiumCount"
-  [(Selected)]="FilterPrice"
-></app-filter>
+<div class="shelf">
+  <header class="shelf-head">
+    <h1>Courses</h1>
+    <app-filter
+      [All]="AllCount"
+      [Free]="FreeCount"
+      [premium]="PremiumCount"
+      [(Selected)]="FilterPrice"
+    ></app-filter>
+  </header>
 
-@if (filterCourses.length === 0) {
-  <p class="text-center text-muted my-4">
-    No courses match your filter.
-  </p>
-}
+  @if (filterCourses.length === 0 && !(LoaderService.isLoading$ | async)) {
+    <p class="empty">No courses match your filter.</p>
+  }
 
-@if (LoaderService.isLoading$ | async) {
-  <div class="row g-3 px-3 overflow-hidden">
-    <div class="col-sm-6 col-md-4 col-lg-3 cursor-pointer d-flex" *ngFor="let item of [1,2,3,4,5,6,7,8]">
-      <div class="card course-card h-80">
-        <div class="course-img-wrap">
-          <app-skelton width="100%" height="200px"></app-skelton>
-        </div>
-        <div class="card-body d-flex flex-column">
-          <app-skelton width="60%" height="10px"></app-skelton>
-          <app-skelton width="100%" height="10px"></app-skelton>
-          <app-skelton width="100%" height="10px"></app-skelton>
-          <app-skelton width="100%" height="10px"></app-skelton>
-          <app-skelton width="40%" height="10px"></app-skelton>
-        </div>
-      </div>
-    </div>
-  </div>
-}@else {
-  <div class="row g-3 px-3">
-    <div appHeighlight class="col-sm-6 col-md-4 col-lg-3 cursor-pointer d-flex" *ngFor="let Course of filterCourses; let i = index">
-      <div class="card course-card h-80">
-        <div class="course-img-wrap">
-          <img [src]="Course.image ? Course.image  : 'images/noimage.jpg'" class="card-img-top product-img" [alt]="Course.name" />
-          <span class="price-badge" [ngStyle]="{ background: Course.price === 'Free' ? 'var(--color-primary)' : 'var(--color-dark)' }">
-            {{ Course.price === 'Free' ? 'Free' : '$' + Course.price }}
-          </span>
-        </div>
-        <div class="card-body d-flex flex-column">
-          <h3 [SetBackground]="{'textColor' : 'var(--color-dark)' , 'FontWeight' : '700'}" class="fs-5 course-title">{{ Course.name }}</h3>
-          <p class="flex-grow-1 course-desc">{{ Course.description }}</p>
-          <span class="stock-badge mb-3" [ngStyleDir]="{ fontWeight: '600', color : Course.is_in_inventory ? '#1a9c53' : 'var(--color-primary)' }">
-            <i class="fa-solid" [ngClass]="Course.is_in_inventory ? 'fa-circle-check' : 'fa-circle-xmark'"></i>
-            {{ Course.is_in_inventory ? 'In Stock' : 'Out of Stock' }}
-          </span>
-          <div class="d-flex align-items-center gap-2">
-            <button class="btn btn-details" aria-label="Add to cart" [disabled]="!Course.is_in_inventory" (click)="cartService.add(Course)"><i class="fa-solid fa-cart-plus"></i></button>
-            <button class="btn btn-buy flex-grow-1" (click)="GoToCheckout(Course)"><i class="fa-solid fa-cart-shopping me-1"></i>Buy</button>
-            <button class="btn btn-details flex-grow-1" (click)="GoToDetails(Course.id)">Details</button>
+  @if (LoaderService.isLoading$ | async) {
+    <ul class="ruled" aria-busy="true">
+      @for (item of [1,2,3,4,5,6,7,8]; track item) {
+        <li class="course-row">
+          <div class="thumb"><app-skelton width="100%" height="100%"></app-skelton></div>
+          <div class="row-main">
+            <app-skelton width="40%" height="14px"></app-skelton>
+            <app-skelton width="80%" height="10px"></app-skelton>
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-}
-
+        </li>
+      }
+    </ul>
+  } @else {
+    <ul class="ruled">
+      @for (Course of filterCourses; track Course.id) {
+        <li class="course-row" appHeighlight>
+          <div class="thumb">
+            @if (Course.image) {
+              <img [src]="Course.image" alt="" loading="lazy" />
+            } @else {
+              <span class="thumb-mono" aria-hidden="true">{{ Course.name.slice(0, 2) }}</span>
+            }
+          </div>
+          <div class="row-main">
+            <h2 class="course-title">{{ Course.name }}</h2>
+            <p class="course-desc">{{ Course.description }}</p>
+          </div>
+          <p class="price num">{{ Course.price === 'Free' || Course.price === 0 ? 'Free' : '$' + Course.price }}</p>
+          <p class="tag" [class.tag--out]="!Course.is_in_inventory">{{ Course.is_in_inventory ? 'In Stock' : 'Out of Stock' }}</p>
+          <div class="actions">
+            <button class="btn btn--icon" aria-label="Add to cart" [disabled]="!Course.is_in_inventory" (click)="cartService.add(Course)"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i></button>
+            <button class="btn btn--buy" (click)="GoToCheckout(Course)">Buy</button>
+            <button class="btn" (click)="GoToDetails(Course.id)">Details</button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</div>

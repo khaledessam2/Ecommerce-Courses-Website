@@ -1,4 +1,5 @@
 /* You can add global styles to this file, and also import other style files */
+@import url("./app/modules/courses-container/tokens.css");
 
 :root {
   --color-primary: #e63946;
@@ -29,6 +30,7 @@
 }
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
@@ -36,7 +38,7 @@ body {
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: var(--color-text);
   background: #ffffff;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 

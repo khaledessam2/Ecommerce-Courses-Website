@@ -1,20 +1,23 @@
-.p-3.mb-4 {
-  background: var(--color-bg-alt);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-}
-
-.btn-check:checked + .btn-outline-danger {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
-  border-color: var(--color-primary);
-  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
-}
-
-.btn-outline-danger {
+/* Hallmark · shape: Catalogue ruled list (kept route) · genre: editorial · theme: ink (brand red kept as the one accent) · redesign: full
+ * paper: oklch(99.5% 0.003 100) · accent: oklch(52% 0.19 24) · display: Poppins · body: Poppins · hero: kept (no hero, page head) · nav: kept · footer: kept · signature: the course shelf as a ruled list
+ * axes: light/geometric-sans/chromatic-red · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H4 E4 S3 R4 V3 · weakest: S, the list could be any catalogue; named rows lead with the course, the price and the one Buy action */
+.filter { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.filter-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.filter-label {
+  padding: var(--space-xs) var(--space-md);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
   font-weight: 500;
-  transition: transform var(--transition);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
 }
-
-.btn-outline-danger:hover {
-  transform: translateY(-1px);
-}
+.filter-label:hover { background: var(--color-paper-3); }
+.filter-label:active { background: var(--color-rule); }
+.filter-input:checked + .filter-label { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.filter-input:focus-visible + .filter-label { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+.filter-input:disabled + .filter-label { opacity: 0.45; cursor: not-allowed; }
